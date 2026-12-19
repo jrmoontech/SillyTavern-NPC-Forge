@@ -207,8 +207,8 @@ export function isPassThroughBlock(text) {
     const s = String(text ?? '').trim();
     const m = s.match(/^<(npc|lore)\b[^>]*>[\s\S]*<\/\1>$/i);
     if (!m) return false;
-    const close = `</${m[1].toLowerCase()}>`;
-    return s.toLowerCase().indexOf(close) === s.length - close.length;
+    // one close tag, at the very end (count on the original text: some characters change length when lower-cased)
+    return (s.match(new RegExp(`</${m[1]}>`, 'gi')) || []).length === 1;
 }
 
 export function wrapNpc(name, inner) {

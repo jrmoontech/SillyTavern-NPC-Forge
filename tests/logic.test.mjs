@@ -33,3 +33,7 @@ test('old system prompt is a legacy default', () => {
     assert.ok(LEGACY_DEFAULTS.systemPrompt[1].includes('Each <entry> or <npc> block in it describes its own subject only'));
     assert.ok(!LEGACY_DEFAULTS.systemPrompt.includes(DEFAULT_SYSTEM_PROMPT));
 });
+
+test('dotted capital I does not break pass-through', () => {
+    assert.equal(isPassThroughBlock('<lore name="İzmir" type="Location">\nİİİ\n</lore>'), true);
+});
