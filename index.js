@@ -6,7 +6,7 @@ import {
 import {
     assembleContext, entryTitle, findSection, sectionBody, appendToSection, extractTitle, cleanOutput,
     parseReciprocal, splitKeys, parseExtraction, parseNameList,
-    parseNpcBlock, normalizeProfile, stripInvented, attrText,
+    parseNpcBlock, normalizeProfile, stripInvented, attrText, isPassThroughBlock,
 } from './logic.js';
 
 const MODULE = 'npc_forge';
@@ -36,7 +36,7 @@ const DEFAULTS = Object.freeze({
     chatBudget: 12000,
     chatIncludeCard: true,
     lastBook: '',
-    formatVersion: 2,
+    formatVersion: 3,
 });
 
 const EMPTY_DRAFT = Object.freeze({
@@ -70,24 +70,28 @@ function settings() {
     const { extensionSettings } = ctx();
     const saved = extensionSettings[MODULE];
     const s = libs().lodash.merge(structuredClone(DEFAULTS), saved);
-    if (saved && (saved.formatVersion ?? 1) < 2) migrateToV2(s);
+    if (saved && (saved.formatVersion ?? 1) < 3) migrateFormats(s, saved.formatVersion ?? 1);
     extensionSettings[MODULE] = s;
     return s;
 }
 
-/** v2 switched profiles to <npc> blocks. Prompts and layouts the user never edited are upgraded. */
-function migrateToV2(s) {
+/**
+ * Prompts and layouts the user never edited follow the current defaults.
+ * v2 switched profiles to <npc> blocks; v3 lets <lore> blocks (LoreBook Creator) pass through.
+ */
+function migrateFormats(s, from) {
     const kept = [];
     for (const [key, olds] of Object.entries(LEGACY_DEFAULTS)) {
         const cur = String(s[key] ?? '');
+        if (cur === DEFAULTS[key]) continue;
         if (olds.includes(cur)) s[key] = DEFAULTS[key];
         else if (cur.trim()) kept.push(key);
     }
-    s.formatVersion = 2;
+    s.formatVersion = 3;
     try { ctx().saveSettingsDebounced(); } catch { /* not ready yet */ }
+    if (kept.length) console.info(LOG, 'kept customized settings:', kept);
     const layouts = kept.filter(k => k === 'fullFormat' || k === 'condensedFormat');
-    if (layouts.length) {
-        console.info(LOG, 'kept customized settings:', kept);
+    if (from < 2 && layouts.length) {
         setTimeout(() => toastr.info('Profiles now use <npc name="…"> blocks. Your customized profile layout was kept; use Restore default in NPC Forge settings to switch to the new layout.', 'NPC Forge updated', { timeOut: 12000 }), 3000);
     }
 }
@@ -308,11 +312,11 @@ async function buildPrompt() {
     });
 
     // Each lorebook entry gets its own tagged block so details stay attached to their subject.
-    // Entries that already are <npc> blocks go in as they are.
+    // Entries that already are <npc> or <lore> blocks go in as they are.
     const ref = picked.included.length
         ? picked.included.map(({ entry }) => {
             const body = c.substituteParams(entry.content).trim();
-            return parseNpcBlock(body)?.closed && body.startsWith('<npc')
+            return isPassThroughBlock(body)
                 ? body
                 : `<entry title="${attrText(entryTitle(entry))}">\n${body}\n</entry>`;
         }).join('\n')

@@ -198,6 +198,19 @@ export function parseNpcBlock(text) {
     };
 }
 
+/**
+ * True when the whole text is one complete <npc> or <lore> block. Those go into
+ * prompts as they are; anything else gets wrapped in an <entry> block.
+ * <lore name="…" type="…"> is the LoreBook Creator standard for non-character entries.
+ */
+export function isPassThroughBlock(text) {
+    const s = String(text ?? '').trim();
+    const m = s.match(/^<(npc|lore)\b[^>]*>[\s\S]*<\/\1>$/i);
+    if (!m) return false;
+    const close = `</${m[1].toLowerCase()}>`;
+    return s.toLowerCase().indexOf(close) === s.length - close.length;
+}
+
 export function wrapNpc(name, inner) {
     return `<npc name="${attrText(name) || 'Unnamed'}">\n${String(inner ?? '').trim()}\n</npc>`;
 }

@@ -91,7 +91,7 @@ Tobin is patient and dry, slow to anger and slower to trust.
 </npc>
 ```
 
-**Why the tags?** SillyTavern puts activated lorebook entries next to each other with nothing in between, which makes it easy for a model to move one character's traits onto another. The tags give each character a clear start and end. Profiles also begin prose paragraphs with the character's name instead of a pronoun, and write relationships with both names (`Tobin → Ilse`), for the same reason. NPC Forge also wraps the lorebook entries it sends as context (`<entry title="…">`), so the model doesn't mix up existing characters while writing a new one.
+**Why the tags?** SillyTavern puts activated lorebook entries next to each other with nothing in between, which makes it easy for a model to move one character's traits onto another. The tags give each character a clear start and end. Profiles also begin prose paragraphs with the character's name instead of a pronoun, and write relationships with both names (`Tobin → Ilse`), for the same reason. NPC Forge also wraps the lorebook entries it sends as context (`<entry title="…">`), so the model doesn't mix up existing characters while writing a new one. Entries that are already `<npc>` blocks, or `<lore name="…" type="…">` blocks written by [LoreBook Creator](https://github.com/jrmoontech/lorebook-creator) 1.17+, go in as they are.
 
 - **Invented Details** go after `</npc>`, outside the profile.
 - **Older Markdown-only profiles still work.** Relationship updates find their `## Relationships` heading, and a `<relationships>` … `</relationships>` block is recognized too. Saving an older profile from History wraps it in an `<npc>` block.
