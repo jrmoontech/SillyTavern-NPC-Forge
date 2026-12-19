@@ -1,0 +1,55 @@
+<div class="npc-forge-settings">
+  <div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+      <b>NPC Forge</b>
+      <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+      <div class="menu_button menu_button_icon" id="npcf_open"><i class="fa-solid fa-user-plus"></i><span>Open NPC Forge</span></div>
+      <small>Also in the wand menu, or type <code>/npc</code>.</small>
+
+      <label for="npcf_profile">Connection</label>
+      <select id="npcf_profile" class="text_pole"></select>
+      <small>"Active connection" uses your current API settings. Picking a Connection Manager profile lets you build NPCs with a different model, and shows the text as it's written.</small>
+
+      <div class="npcf-settings-row">
+        <div><label for="npcf_maxtokens">Max response tokens</label><input id="npcf_maxtokens" type="number" min="200" step="100" class="text_pole"></div>
+        <div><label for="npcf_budget">Lorebook context budget (tokens)</label><input id="npcf_budget" type="number" min="0" step="500" class="text_pole"></div>
+        <div><label for="npcf_historysize">History size</label><input id="npcf_historysize" type="number" min="1" max="200" class="text_pole"></div>
+        <div><label for="npcf_chatbudget">Fill from chat: max chat tokens</label><input id="npcf_chatbudget" type="number" min="500" step="500" class="text_pole"></div>
+      </div>
+      <label class="checkbox_label" for="npcf_cardDefault"><input id="npcf_cardDefault" type="checkbox"> Send the character card by default</label>
+
+      <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header"><b>Prompts and profile format</b>
+          <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
+        <div class="inline-drawer-content">
+          <label for="npcf_system">System prompt</label>
+          <textarea id="npcf_system" class="text_pole textarea_compact" rows="8"></textarea>
+          <div class="menu_button npcf-reset" data-target="npcf_system">Restore default</div>
+
+          <label for="npcf_full">Full profile format</label>
+          <small>Keep the <code>&lt;npc name="…"&gt;</code> … <code>&lt;/npc&gt;</code> wrapper and a "## Relationships" heading, so entries stay separated in prompts and relationship updates keep working.</small>
+          <textarea id="npcf_full" class="text_pole textarea_compact" rows="12"></textarea>
+          <div class="menu_button npcf-reset" data-target="npcf_full">Restore default</div>
+
+          <label for="npcf_condensed">Condensed profile format</label>
+          <textarea id="npcf_condensed" class="text_pole textarea_compact" rows="8"></textarea>
+          <div class="menu_button npcf-reset" data-target="npcf_condensed">Restore default</div>
+
+          <label for="npcf_recip">Relationship-update prompt</label>
+          <textarea id="npcf_recip" class="text_pole textarea_compact" rows="6"></textarea>
+          <div class="menu_button npcf-reset" data-target="npcf_recip">Restore default</div>
+
+          <label for="npcf_extract">Fill from chat: extraction prompt</label>
+          <textarea id="npcf_extract" class="text_pole textarea_compact" rows="8"></textarea>
+          <div class="menu_button npcf-reset" data-target="npcf_extract">Restore default</div>
+
+          <label for="npcf_names">Fill from chat: find-names prompt</label>
+          <textarea id="npcf_names" class="text_pole textarea_compact" rows="5"></textarea>
+          <div class="menu_button npcf-reset" data-target="npcf_names">Restore default</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

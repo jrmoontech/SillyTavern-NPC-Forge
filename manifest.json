@@ -1,0 +1,15 @@
+{
+    "display_name": "NPC Forge",
+    "loading_order": 100,
+    "js": "index.js",
+    "css": "style.css",
+    "author": "jrmoontech",
+    "version": "0.3.0",
+    "homePage": "https://github.com/jrmoontech/SillyTavern-NPC-Forge",
+    "auto_update": true,
+    "minimum_client_version": "1.19.0",
+    "hooks": {
+        "activate": "onActivate",
+        "disable": "onDisable"
+    }
+}
